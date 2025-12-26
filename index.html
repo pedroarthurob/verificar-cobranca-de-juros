@@ -1,26 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
   <head>
-    <meta />
-    <title></title>
+    <meta charset="UTF-8" />
+    <title>Auditoria de Juros por Atraso</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Auditoria de Juros por Atraso</h1>
-    <p>Envie o PDF de contas a receber e gere o relatório automaticamente.</p>
+    <div>
+      <h1>Auditoria de Juros por Atraso</h1>
+      <p class="subtitle">
+        Envie o PDF de contas a receber e gere o relatório automaticamente.
+      </p>
 
-    <input type="file" id="pdfInput" accept="application/pdf" />
-    <br /><br />
-    <button onclick="processar()">Gerar relatório</button>
+      <div id="resumo" class="resumo hidden">
+        <div class="valor-perdido">
+          <p>Valor total perdido</p>
+          <p class="valor" id="totalPerdido">R$ 0,00</p>
+        </div>
+      </div>
 
-    <p id="status"></p>
+      <div class="controls">
+        <input type="file" id="pdfInput" accept="application/pdf" />
+        <br /><br />
+        <button onclick="processar()">Gerar relatório</button>
+      </div>
 
-    <!-- PDF.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+      <p id="status"></p>
 
-    <!-- SheetJS -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+      <div id="resultado" class="hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Parcela</th>
+              <th>Dias de atraso</th>
+              <th>Valor original</th>
+              <th>Valor corrigido</th>
+              <th>Valor pago</th>
+              <th>Problema</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaResultados"></tbody>
+        </table>
+      </div>
 
-    <script src="app.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+      <script src="app.js"></script>
+    </div>
   </body>
 </html>
