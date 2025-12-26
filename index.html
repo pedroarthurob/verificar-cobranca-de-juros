@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta />
+    <title></title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Auditoria de Juros por Atraso</h1>
+    <p>Envie o PDF de contas a receber e gere o relatório automaticamente.</p>
+
+    <input type="file" id="pdfInput" accept="application/pdf" />
+    <br /><br />
+    <button onclick="processar()">Gerar relatório</button>
+
+    <p id="status"></p>
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <script src="app.js"></script>
+  </body>
+</html>
